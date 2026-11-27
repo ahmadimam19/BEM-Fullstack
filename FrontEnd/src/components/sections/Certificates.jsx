@@ -29,10 +29,10 @@ export default function Certificates() {
                 <div className="flex flex-wrap items-end justify-between gap-8">
                     <SectionHeading
                         id="sertifikasi-title"
-                        eyebrow="Sertifikasi"
+                        eyebrow="Certifications"
                         dot="bg-steel"
-                        line1="Sertifikasi dan penghargaan"
-                        line2="yang dimiliki oleh saya."
+                        line1="Certifications and awards"
+                        line2="that I have earned."
                     />
                     {hasCertificates && (
                         <CarouselControls

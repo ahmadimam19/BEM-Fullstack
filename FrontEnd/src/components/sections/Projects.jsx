@@ -33,10 +33,10 @@ export default function Projects() {
                 <div className="flex flex-wrap items-end justify-between gap-8">
                     <SectionHeading
                         id="proyek-title"
-                        eyebrow="Proyek pilihan"
+                        eyebrow="Selected Projects"
                         dot="bg-coral"
-                        line1="Proyek proyek"
-                        line2="yang pernah saya buat."
+                        line1="Projects"
+                        line2="that I've built."
                     />
                     <div className="max-w-[300px]">
                         <p className="text-sm leading-relaxed text-stone">

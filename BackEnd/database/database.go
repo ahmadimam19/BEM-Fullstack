@@ -110,79 +110,63 @@ func seed(db *gorm.DB, cfg config.Config) error {
 		}
 	}
 
-	perjalananContoh := []models.Perjalanan{
-		{IDPerjalanan: 1, Institusi: "Universitas Contoh", Kategori: "pendidikan", TanggalMulai: time.Date(2022, 9, 1, 0, 0, 0, 0, time.UTC), InformasiTambahan: "Teknik Informatika", Deskripsi: "Belajar dasar pengembangan perangkat lunak.", UrutanTampil: 1},
-		{IDPerjalanan: 2, Institusi: "BEM Fakultas", Kategori: "pekerjaan", TanggalMulai: time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC), InformasiTambahan: "Staf bidang teknologi", Deskripsi: "Berkolaborasi membuat program kerja digital.", UrutanTampil: 2},
-	}
-	for _, item := range perjalananContoh {
-		var data models.Perjalanan
-		if err := db.First(&data, item.IDPerjalanan).Error; err == gorm.ErrRecordNotFound {
-			if err := db.Create(&item).Error; err != nil {
-				return fmt.Errorf("seed perjalanan: %w", err)
-			}
-		} else if err != nil {
-			return fmt.Errorf("baca perjalanan: %w", err)
+	if err := seedIfEmpty(db, &models.Perjalanan{}, "perjalanan", func() error {
+		perjalananContoh := []models.Perjalanan{
+			{IDPerjalanan: 1, Institusi: "Universitas Contoh", Kategori: "pendidikan", TanggalMulai: time.Date(2022, 9, 1, 0, 0, 0, 0, time.UTC), InformasiTambahan: "Teknik Informatika", Deskripsi: "Belajar dasar pengembangan perangkat lunak.", UrutanTampil: 1},
+			{IDPerjalanan: 2, Institusi: "BEM Fakultas", Kategori: "pekerjaan", TanggalMulai: time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC), InformasiTambahan: "Staf bidang teknologi", Deskripsi: "Berkolaborasi membuat program kerja digital.", UrutanTampil: 2},
 		}
+		return db.Create(&perjalananContoh).Error
+	}); err != nil {
+		return err
 	}
 
-	proyekContoh := []models.Proyek{
-		{IDProyek: 1, Judul: "Portfolio Pribadi", Kategori: "Website", Deskripsi: "Website untuk menampilkan profil dan proyek.", Tanggal: datePointer(2025, 3, 1), URLDemo: "https://example.com", URLGitHub: "https://github.com/example/portfolio", Status: "finished", Prioritas: 1},
-		{IDProyek: 2, Judul: "API Portfolio", Kategori: "Website", Deskripsi: "REST API sederhana menggunakan Go, Fiber, GORM, dan MySQL.", Tanggal: datePointer(2025, 5, 1), URLGitHub: "https://github.com/example/portfolio-api", Status: "on-going", Prioritas: 2},
-	}
-	for _, item := range proyekContoh {
-		var data models.Proyek
-		if err := db.First(&data, item.IDProyek).Error; err == gorm.ErrRecordNotFound {
-			if err := db.Create(&item).Error; err != nil {
-				return fmt.Errorf("seed proyek: %w", err)
-			}
-		} else if err != nil {
-			return fmt.Errorf("baca proyek: %w", err)
+	if err := seedIfEmpty(db, &models.Proyek{}, "proyek", func() error {
+		proyekContoh := []models.Proyek{
+			{IDProyek: 1, Judul: "Portfolio Pribadi", Kategori: "Website", Deskripsi: "Website untuk menampilkan profil dan proyek.", Tanggal: datePointer(2025, 3, 1), URLDemo: "https://example.com", URLGitHub: "https://github.com/example/portfolio", Status: "finished", Prioritas: 1},
+			{IDProyek: 2, Judul: "API Portfolio", Kategori: "Website", Deskripsi: "REST API sederhana menggunakan Go, Fiber, GORM, dan MySQL.", Tanggal: datePointer(2025, 5, 1), URLGitHub: "https://github.com/example/portfolio-api", Status: "on-going", Prioritas: 2},
 		}
-	}
-
-	sertifikasiContoh := models.Sertifikasi{IDSertifikasi: 1, NamaSertifikat: "Dasar Pemrograman Go", Penerbit: "Belajar Mandiri", TanggalTerbit: datePointer(2025, 2, 1), NomorSertifikat: "GO-001", Deskripsi: "Contoh data sertifikasi.", UrutanTampil: 1}
-	var sertifikasi models.Sertifikasi
-	if err := db.First(&sertifikasi, 1).Error; err == gorm.ErrRecordNotFound {
-		if err := db.Create(&sertifikasiContoh).Error; err != nil {
-			return fmt.Errorf("seed sertifikasi: %w", err)
+		if err := db.Create(&proyekContoh).Error; err != nil {
+			return err
 		}
-	} else if err != nil {
-		return fmt.Errorf("baca sertifikasi: %w", err)
-	}
-
-	mediaSosialContoh := models.MediaSosial{IDMediaSosial: 1, NamaPlatform: "GitHub", NamaAkun: "username", IDIkon: uintPointer(1), URLTujuan: "https://github.com/username", UrutanTampil: 1}
-	var mediaSosial models.MediaSosial
-	if err := db.First(&mediaSosial, 1).Error; err == gorm.ErrRecordNotFound {
-		if err := db.Create(&mediaSosialContoh).Error; err != nil {
-			return fmt.Errorf("seed media sosial: %w", err)
-		}
-	} else if err != nil {
-		return fmt.Errorf("baca media sosial: %w", err)
-	}
-
-	teknologiProfilContoh := models.TeknologiProfil{IDTeknologiProfil: 1, IDTeknologi: 1, Prioritas: 1}
-	var teknologiProfil models.TeknologiProfil
-	if err := db.First(&teknologiProfil, 1).Error; err == gorm.ErrRecordNotFound {
+		teknologiProfilContoh := models.TeknologiProfil{IDTeknologiProfil: 1, IDTeknologi: 1, Prioritas: 1}
 		if err := db.Create(&teknologiProfilContoh).Error; err != nil {
-			return fmt.Errorf("seed teknologi profil: %w", err)
+			return err
 		}
-	} else if err != nil {
-		return fmt.Errorf("baca teknologi profil: %w", err)
+		teknologiProyekContoh := []models.TeknologiProyek{
+			{IDTeknologiProyek: 1, IDProyek: 2, IDTeknologi: 1, Kategori: "Backend"},
+			{IDTeknologiProyek: 2, IDProyek: 2, IDTeknologi: 2, Kategori: "Frontend"},
+		}
+		return db.Create(&teknologiProyekContoh).Error
+	}); err != nil {
+		return err
 	}
 
-	teknologiProyekContoh := []models.TeknologiProyek{
-		{IDTeknologiProyek: 1, IDProyek: 2, IDTeknologi: 1, Kategori: "Backend"},
-		{IDTeknologiProyek: 2, IDProyek: 2, IDTeknologi: 2, Kategori: "Frontend"},
+	if err := seedIfEmpty(db, &models.Sertifikasi{}, "sertifikasi", func() error {
+		sertifikasiContoh := models.Sertifikasi{IDSertifikasi: 1, NamaSertifikat: "Dasar Pemrograman Go", Penerbit: "Belajar Mandiri", TanggalTerbit: datePointer(2025, 2, 1), NomorSertifikat: "GO-001", Deskripsi: "Contoh data sertifikasi.", UrutanTampil: 1}
+		return db.Create(&sertifikasiContoh).Error
+	}); err != nil {
+		return err
 	}
-	for _, item := range teknologiProyekContoh {
-		var data models.TeknologiProyek
-		if err := db.First(&data, item.IDTeknologiProyek).Error; err == gorm.ErrRecordNotFound {
-			if err := db.Create(&item).Error; err != nil {
-				return fmt.Errorf("seed teknologi proyek: %w", err)
-			}
-		} else if err != nil {
-			return fmt.Errorf("baca teknologi proyek: %w", err)
-		}
+
+	if err := seedIfEmpty(db, &models.MediaSosial{}, "media sosial", func() error {
+		mediaSosialContoh := models.MediaSosial{IDMediaSosial: 1, NamaPlatform: "GitHub", NamaAkun: "username", IDIkon: uintPointer(1), URLTujuan: "https://github.com/username", UrutanTampil: 1}
+		return db.Create(&mediaSosialContoh).Error
+	}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func seedIfEmpty(db *gorm.DB, model any, name string, createFn func() error) error {
+	var count int64
+	if err := db.Model(model).Count(&count).Error; err != nil {
+		return fmt.Errorf("baca %s: %w", name, err)
+	}
+	if count > 0 {
+		return nil
+	}
+	if err := createFn(); err != nil {
+		return fmt.Errorf("seed %s: %w", name, err)
 	}
 	return nil
 }
