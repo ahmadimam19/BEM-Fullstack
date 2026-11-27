@@ -4,6 +4,9 @@ import {
     siNodedotjs,
     siTypescript,
     siPostgresql,
+    siJavascript,
+    siLinux,
+    siPython,
     siGithub,
     siInstagram,
     siWhatsapp,
@@ -47,6 +50,9 @@ const techIcons = {
     nodejs: { name: "Node.js", icon: siNodedotjs },
     typescript: { name: "TypeScript", icon: siTypescript },
     postgresql: { name: "PostgreSQL", icon: siPostgresql },
+    javascript: { name: "JavaScript", icon: siJavascript },
+    linux: { name: "Linux", icon: siLinux },
+    python: { name: "Python", icon: siPython },
 };
 
 export function TechLogo({id, className = "size-8"}){

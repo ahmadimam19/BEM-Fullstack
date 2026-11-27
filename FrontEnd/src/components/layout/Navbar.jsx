@@ -10,13 +10,27 @@ export default function Navbar(){
     const active = useActiveSection(sectionIds);
     const [menuOpen, setMenuOpen] = useState(false);
 
+    function handleNavClick(event, id) {
+        const target = document.getElementById(id);
+        if (!target) return;
+        event.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        window.history.replaceState(null, "", `#${id}`);
+        setMenuOpen(false);
+    }
+
     return(
         <header className="fixed inset-x-0 top-4 z-40 flex justify-center px-4">
             <nav
-                aria-label="Navigasi utama"
+                aria-label="Main navigation"
                 className="relative flex items-center gap-1 rounded-full border border-white/25 bg-plum/80 p-1.5 shadow-float backdrop-blur-md"
             >
-                <a href="#top" aria-label="Kembali ke atas" className="mr-1 block size-10 overflow-hidden rounded-full bg-violet ring-2 ring-white/20">
+                <a
+                    href="#top"
+                    onClick={(e) => handleNavClick(e, "top")}
+                    aria-label="Back to top"
+                    className="mr-1 block size-10 overflow-hidden rounded-full bg-violet ring-2 ring-white/20"
+                >
                     <img src="/images/mascot.png" alt="" className="size-full scale-125 object-cover object-top" />
                 </a>
 
@@ -25,6 +39,7 @@ export default function Navbar(){
                         <li key={item.id}>
                             <a
                                 href={`#${item.id}`}
+                                onClick={(e) => handleNavClick(e, item.id)}
                                 // aria-current memberi tahu screen reader "kamu sedang di sini"
                                 aria-current={active === item.id ? "true" : undefined}
                                 className={cx(
@@ -40,10 +55,11 @@ export default function Navbar(){
 
                 <a
                     href="#kontak"
+                    onClick={(e) => handleNavClick(e, "kontak")}
                     className="ml-1 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[15px] font-medium text-ink transition hover:bg-cream"
                 >
                     <Mail className="size-4" aria-hidden="true" />
-                    Kontak
+                    Contact
                 </a>
 
                 <button
@@ -66,8 +82,7 @@ export default function Navbar(){
                             <li key={item.id}>
                                 <a
                                     href={`#${item.id}`}
-                                    // Setelah memilih menu, tutup lagi menunya
-                                    onClick={() => setMenuOpen(false)}
+                                    onClick={(e) => handleNavClick(e, item.id)}
                                     className="block rounded-2xl px-4 py-3 text-cream hover:bg-white/10"
                                 >
                                     {item.label}

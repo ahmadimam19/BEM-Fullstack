@@ -16,10 +16,10 @@ export default function Journey() {
             <Container className="relative">
                 <SectionHeading
                     id="riwayat-title"
-                    eyebrow="Pengalaman & pendidikan"
+                    eyebrow="Experience and Education"
                     dot="bg-sun"
-                    line1="Perjalanan"
-                    line2="yang membentuk saya."
+                    line1="The Journey"
+                    line2="that shaped me."
                 />
 
                 <div className="mt-12 lg:mt-slide">

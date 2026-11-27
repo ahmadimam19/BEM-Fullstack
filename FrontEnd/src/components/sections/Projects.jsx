@@ -115,14 +115,24 @@ export default function Projects() {
                 <DetailField label="Status">
                     <Chip tone="lime">{selected?.status}</Chip>
                 </DetailField>
-                <DetailField label="GitHub">
-                    <a href={selected?.githubUrl} className="inline-flex items-center gap-2 break-all text-violet hover:underline">
-                        <ContactIcon type="github" className="size-5 text-ink" />
-                        {/* Tampilkan URL tanpa "https://" supaya lebih ringkas */}
-                        {selected?.githubUrl?.replace("https://", "")}
-                        <ArrowUpRight className="size-4" aria-hidden="true" />
-                    </a>
-                </DetailField>
+                {selected?.githubUrl && (
+                    <DetailField label="GitHub">
+                        <a href={selected.githubUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 break-all text-violet hover:underline">
+                            <ContactIcon type="github" className="size-5 text-ink" />
+                            {/* Tampilkan URL tanpa "https://" supaya lebih ringkas */}
+                            {selected.githubUrl.replace(/^https?:\/\//, "")}
+                            <ArrowUpRight className="size-4" aria-hidden="true" />
+                        </a>
+                    </DetailField>
+                )}
+                {selected?.demoUrl && (
+                    <DetailField label="Live Demo">
+                        <a href={selected.demoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 break-all text-violet hover:underline">
+                            {selected.demoUrl.replace(/^https?:\/\//, "")}
+                            <ArrowUpRight className="size-4" aria-hidden="true" />
+                        </a>
+                    </DetailField>
+                )}
             </DetailModal>
         </section>
     );

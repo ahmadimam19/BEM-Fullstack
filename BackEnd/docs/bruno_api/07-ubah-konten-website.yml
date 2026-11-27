@@ -1,13 +1,11 @@
 info:
-  name: "07 Ubah konten website"
+  name: 07 Ubah konten website
   type: http
   seq: 7
 
 http:
   method: PUT
   url: "{{baseUrl}}/api/admin/content"
-  auth:
-    type: none
   headers:
     - name: Content-Type
       value: application/json
@@ -15,7 +13,7 @@ http:
     type: json
     data: |-
       {
-        "nama_tampilan": "Nama Anda",
+        "nama_tampilan": "Ahmad Imam",
         "judul_utama": "Halo, saya Nama Anda",
         "label_profesi": "Web Developer",
         "teks_utama_hero": "Membangun aplikasi",
@@ -28,3 +26,10 @@ http:
         "teks_hak_cipta": "Hak cipta Nama Anda",
         "teks_tambahan_footer": ""
       }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

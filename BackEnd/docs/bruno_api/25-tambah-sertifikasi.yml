@@ -1,13 +1,11 @@
 info:
-  name: "25 Tambah sertifikasi"
+  name: 25 Tambah sertifikasi
   type: http
   seq: 25
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/admin/certificates"
-  auth:
-    type: none
+  url: "{{baseUrl}}/api/admin/riwayat-pekerjaan"
   headers:
     - name: Content-Type
       value: application/json
@@ -15,18 +13,18 @@ http:
     type: json
     data: |-
       {
-        "nama_sertifikat": "Sertifikasi Bruno",
-        "penerbit": "Belajar Mandiri",
-        "tanggal_terbit": "2025-01-01",
-        "tanggal_kadaluarsa": "",
-        "nomor_sertifikat": "BRUNO-001",
-        "url_sertifikat": "",
-        "deskripsi": "Contoh",
+        "posisi": "Admin",
         "sort_order": 3
       }
 
 runtime:
   scripts:
     - type: after-response
-      code: |-
-        if (res.getStatus() === 201) bru.setVar("sertifikasiId", res.getBody().id_sertifikasi);
+      code: if (res.getStatus() === 201) bru.setVar("sertifikasiId", res.getBody().id_sertifikasi);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

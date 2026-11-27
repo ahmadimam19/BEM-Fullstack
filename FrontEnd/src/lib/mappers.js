@@ -1,5 +1,5 @@
 export const JOURNEY_KINDS = [
-    { value: "pekerjaan", label: "Pekerjaan" },
+    { value: "pekerjaan", label: "Organisasi" },
     { value: "magang", label: "Magang" },
     { value: "pendidikan", label: "Pendidikan" },
     { value: "pelatihan", label: "Pelatihan" },
@@ -216,12 +216,33 @@ export const projectToPublic = (p, index = 0) => ({
 const formatMonthYear = (day) =>
     day ? new Date(`${day}T00:00:00`).toLocaleDateString("id-ID", { month: "long", year: "numeric" }) : "";
 
+const CERTIFICATE_IMAGES = {
+    "0LZ055223X65": "/images/certificates/dicoding-AI.jpeg",
+    "0195/UN9.1.9.HIMDIKO/STR/2026": "/images/certificates/dipnova-fest.jpeg",
+    "1222/GDGoC-UNSRI/SE/V/2026": "/images/certificates/GDG-unsri.jpeg",
+    "0002/BOOTCAMP-MACHINE-LEARNING/BEM-KMF-UNSRI/IX/2026": "/images/certificates/machine-learning.jpeg",
+};
+
+const CERTIFICATE_IMAGE_BY_TITLE = {
+    "belajar dasar ai": "/images/certificates/dicoding-AI.jpeg",
+    "seminar dipnova fest 2026": "/images/certificates/dipnova-fest.jpeg",
+    "build with ai unsri 2026": "/images/certificates/GDG-unsri.jpeg",
+    "bootcamp machine learning & deep learning": "/images/certificates/machine-learning.jpeg",
+    "sertifikat kompetensi kemalasan - imphnen": "/images/certificates/impen.jpeg",
+};
+
+const resolveCertificateImage = (c) =>
+    c.image ||
+    CERTIFICATE_IMAGES[c.credentialId] ||
+    CERTIFICATE_IMAGE_BY_TITLE[c.title?.trim().toLowerCase()] ||
+    "/images/certificate-placeholder.svg";
+
 export const certificateToPublic = (c) => ({
     id: String(c.id),
     title: c.title,
     issuer: c.issuer,
     date: formatMonthYear(c.issuedAt),
-    image: "/images/certificate-placeholder.svg",
+    image: resolveCertificateImage(c),
     description: c.description,
     credentialId: c.credentialId,
     credentialUrl: c.credentialUrl,

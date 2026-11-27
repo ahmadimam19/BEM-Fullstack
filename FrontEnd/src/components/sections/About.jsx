@@ -16,7 +16,6 @@ export default function About(){
     const fullName = me?.fullName || profile.fullName;
     const location = me?.location || profile.location;
     const photo = me?.photoUrl || profile.photo;
-    const bio = me?.bio || profile.pitch;
     const about = me?.about || profile.about;
 
     const contacts = profile.contacts.map((contact) => {
@@ -35,19 +34,13 @@ export default function About(){
             <div className="absolute top-0 right-0 h-[520px] w-[520px] rounded-full bg-pink/10 blur-3xl" aria-hidden="true" />
 
             <Container className="relative">
-                <div className="grid items-end gap-10 lg:grid-cols-[1fr_400px] lg:gap-6 xl:grid-cols-[1fr_480px]">
-                    <SectionHeading
-                        id="profil-title"
-                        eyebrow="Profil pengembang fullstack"
-                        dot="bg-sage"
-                        line1="Hii, get to know me!"
-                        line2="siapakah saya?"
-                    />
-                    <div className="rounded-3xl border border-white bg-white/60 p-6 shadow-card backdrop-blur lg:p-5">
-                        <p className="leading-loose text-ink lg:leading-relaxed">{bio}</p>
-                        <p className="mt-4 font-serif text-xl text-violet-deep italic lg:mt-2">↳ {profile.motto}</p>
-                    </div>
-                </div>
+                <SectionHeading
+                    id="profil-title"
+                    eyebrow="Profile Full-Stack Development"
+                    dot="bg-sage"
+                    line1="Hii, get to know me!"
+                    line2="siapakah saya?"
+                />
                 <div className="mt-20 grid gap-12 md:grid-cols-[300px_1fr] lg:mt-slide lg:grid-cols-[240px_1fr_220px] lg:gap-10 xl:grid-cols-[280px_1fr_280px]">
                     <figure className="relative mx-auto w-full max-w-[340px] -rotate-2 self-start rounded-[22px] bg-cream p-3 shadow-float">
                         <Decor src="/images/mask.png" className="-top-6 -right-6 w-20 rotate-6" />
@@ -70,7 +63,14 @@ export default function About(){
 
                     <div>
                         <Label>Tentang</Label>
-                        <p className="mt-4 max-w-[46ch] text-lg leading-[1.7] lg:mt-3 lg:text-base lg:leading-relaxed">{about}</p>
+                        <div className="mt-4 max-w-[46ch] space-y-4 text-lg leading-[1.7] lg:mt-3 lg:text-base lg:leading-relaxed">
+                            {about
+                                .split(/\n\s*\n/)
+                                .filter(Boolean)
+                                .map((paragraph, i) => (
+                                    <p key={i}>{paragraph}</p>
+                                ))}
+                        </div>
 
                         <ul className="mt-7 space-y-3 lg:mt-4 lg:space-y-2">
                             {profile.highlights.map((item) => (
@@ -82,7 +82,7 @@ export default function About(){
                         </ul>
 
                         <div className="mt-10 lg:mt-5">
-                            <Label>Kontak</Label>
+                            <Label>Contact</Label>
                             <ul className="mt-4 space-y-3 lg:mt-3 lg:grid lg:grid-cols-2 lg:gap-x-4 lg:gap-y-2 lg:space-y-0">
                                 {contacts.map((contact) => {
                                     const content = (
@@ -108,7 +108,7 @@ export default function About(){
                     </div>
 
                     <div className="md:col-span-2 lg:col-span-1">
-                        <Label>Teknologi</Label>
+                        <Label>Tech stack</Label>
                         <ul className="mt-5 flex flex-wrap gap-6 lg:mt-3 lg:gap-5">
                             {me?.tech?.length > 0
                                 ? me.tech.map((t) => (
@@ -130,7 +130,7 @@ export default function About(){
                         </ul>
 
                         <div className="mt-10 lg:mt-5">
-                            <Label>Keahlian</Label>
+                            <Label>Skill</Label>
                             <ul className="mt-4 space-y-3 pl-3 text-[15px] lg:mt-3 lg:space-y-2">
                                 {profile.skills.map((skill) => (
                                     <li key={skill}>{skill}</li>

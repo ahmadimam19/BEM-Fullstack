@@ -73,6 +73,13 @@ func Register(app *fiber.App, h *handlers.Handler, db *gorm.DB) {
 	teknologiProfil.Get("/", h.ListProfileTechnologies)
 	teknologiProfil.Post("/", h.AddProfileTechnology)
 	teknologiProfil.Put("/:technologyId", h.UpdateProfileTechnology)
-	teknologiProfil.Delete("/:technologyId", h.RemoveProfileTechnology)
+	teknologiProfil.Delete("/:technologyId", h.RemoveProfileTechnology) 
+
+	riwayatPekerjaan := admin.Group("/riwayat-pekerjaan")
+	riwayatPekerjaan.Get("/", h.ListRiwayatPekerjaan)
+	riwayatPekerjaan.Post("/", h.CreateRiwayatPekerjaan)
+	riwayatPekerjaan.Get("/:id", h.GetRiwayatPekerjaan)
+	riwayatPekerjaan.Put("/:id", h.UpdateRiwayatPekerjaan)
+	riwayatPekerjaan.Delete("/:id", h.DeleteRiwayatPekerjaan)
 
 }
