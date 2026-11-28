@@ -36,7 +36,7 @@ export default function Certificates() {
                     />
                     {hasCertificates && (
                         <CarouselControls
-                            label="Sertifikat"
+                            label="Certificates"
                             onPrev={carousel.prev}
                             onNext={carousel.next}
                             canPrev={carousel.canPrev}

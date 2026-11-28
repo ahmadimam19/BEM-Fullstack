@@ -40,11 +40,11 @@ export default function Projects() {
                     />
                     <div className="max-w-[300px]">
                         <p className="text-sm leading-relaxed text-stone">
-                            Eksplorasi produk, demo teknis, dan pencapaian belajar yang relevan untuk profil pengembang fullstack.
+                            Explore products, technical demos, and relevant learning achievements for the fullstack developer profile.
                         </p>
                         {hasProjects && (
                             <CarouselControls
-                                label="Proyek"
+                                label="Projects"
                                 className="mt-5"
                                 onPrev={carousel.prev}
                                 onNext={carousel.next}
@@ -58,7 +58,7 @@ export default function Projects() {
                 <div className="mt-12 lg:mt-slide">
                     {status === "loading" && (
                         <div className="-mx-2 flex gap-6 overflow-hidden px-2 pt-2 pb-6">
-                            <p className="sr-only" role="status">Memuat proyek…</p>
+                            <p className="sr-only" role="status">Loading projects…</p>
                             <Skeleton className="carousel-card aspect-[582/380] shrink-0" />
                             <Skeleton className="carousel-card aspect-[582/380] shrink-0" />
                         </div>
@@ -66,7 +66,7 @@ export default function Projects() {
 
                     {status === "error" && <ErrorState error={error} onRetry={reload} />}
 
-                    {status === "success" && projects.length === 0 && <EmptyState>Belum ada proyek yang dipublikasikan.</EmptyState>}
+                    {status === "success" && projects.length === 0 && <EmptyState>No projects published yet.</EmptyState>}
 
                     {hasProjects && (
                         <ul
@@ -77,7 +77,7 @@ export default function Projects() {
                                 <li key={project.id} className="carousel-card shrink-0 snap-start">
                                     <MediaCard
                                         image={project.imageUrl}
-                                        alt={`Pratinjau ${project.title}`}
+                                        alt={`Preview ${project.title}`}
                                         tagLeft={`${pad(i + 1)} / ${project.title}`}
                                         tagRight={project.category}
                                         onOpen={() => setSelected(project)}
@@ -98,18 +98,18 @@ export default function Projects() {
             <DetailModal
                 open={selected !== null}
                 onClose={() => setSelected(null)}
-                eyebrow={`Detail proyek / ${pad(index)}`}
+                eyebrow={`Project details / ${pad(index)}`}
                 title={selected?.title}
                 image={selected?.imageUrl}
-                imageAlt={`Pratinjau ${selected?.title}`}
-                tagLeft={`${pad(index)} / Proyek`}
+                imageAlt={`Preview ${selected?.title}`}
+                tagLeft={`${pad(index)} / Project`}
                 tagRight={selected?.status}
-                previewLabel="Pratinjau ruang kerja"
-                aboutTitle="Tentang proyek"
+                previewLabel="Workspace preview"
+                aboutTitle="About the project"
                 description={selected?.summary}
-                footerNote="Proyek pilihan"
+                footerNote="Selected project"
             >
-                <DetailField label="Kategori" divider>
+                <DetailField label="Category" divider>
                     <span className="uppercase">{selected?.categoryLong}</span>
                 </DetailField>
                 <DetailField label="Status">
@@ -119,7 +119,7 @@ export default function Projects() {
                     <DetailField label="GitHub">
                         <a href={selected.githubUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 break-all text-violet hover:underline">
                             <ContactIcon type="github" className="size-5 text-ink" />
-                            {/* Tampilkan URL tanpa "https://" supaya lebih ringkas */}
+                            {/* Show URL without "https://" for brevity */}
                             {selected.githubUrl.replace(/^https?:\/\//, "")}
                             <ArrowUpRight className="size-4" aria-hidden="true" />
                         </a>

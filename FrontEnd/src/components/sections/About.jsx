@@ -39,7 +39,7 @@ export default function About(){
                     eyebrow="Profile Full-Stack Development"
                     dot="bg-sage"
                     line1="Hii, get to know me!"
-                    line2="siapakah saya?"
+                    line2="Who am I?"
                 />
                 <div className="mt-20 grid gap-12 md:grid-cols-[300px_1fr] lg:mt-slide lg:grid-cols-[240px_1fr_220px] lg:gap-10 xl:grid-cols-[280px_1fr_280px]">
                     <figure className="relative mx-auto w-full max-w-[340px] -rotate-2 self-start rounded-[22px] bg-cream p-3 shadow-float">
@@ -62,7 +62,7 @@ export default function About(){
                     </figure>
 
                     <div>
-                        <Label>Tentang</Label>
+                        <Label>About</Label>
                         <div className="mt-4 max-w-[46ch] space-y-4 text-lg leading-[1.7] lg:mt-3 lg:text-base lg:leading-relaxed">
                             {about
                                 .split(/\n\s*\n/)
@@ -130,7 +130,7 @@ export default function About(){
                         </ul>
 
                         <div className="mt-10 lg:mt-5">
-                            <Label>Skill</Label>
+                            <Label>Skills</Label>
                             <ul className="mt-4 space-y-3 pl-3 text-[15px] lg:mt-3 lg:space-y-2">
                                 {profile.skills.map((skill) => (
                                     <li key={skill}>{skill}</li>

@@ -1,8 +1,8 @@
 export const JOURNEY_KINDS = [
-    { value: "pekerjaan", label: "Organisasi" },
-    { value: "magang", label: "Magang" },
-    { value: "pendidikan", label: "Pendidikan" },
-    { value: "pelatihan", label: "Pelatihan" },
+    { value: "pekerjaan", label: "Organization" },
+    { value: "magang", label: "Internship" },
+    { value: "pendidikan", label: "Education" },
+    { value: "pelatihan", label: "Training" },
 ];
 
 export const PROJECT_CATEGORIES = [
@@ -16,13 +16,13 @@ export const PROJECT_CATEGORIES = [
 ];
 
 export const PROJECT_STATUSES = [
-    { value: "konsep", label: "Konsep" },
-    { value: "on-going", label: "Berjalan" },
-    { value: "finished", label: "Selesai" },
+    { value: "konsep", label: "Concept" },
+    { value: "on-going", label: "On-going" },
+    { value: "finished", label: "Finished" },
 ];
 
 export const LINK_PATTERN = String.raw`https?:\/\/\S+|#\S+|\/[^\/\s]\S*|mailto:\S+@\S+`;
-export const LINK_HINT = "Boleh https://..., #bagian (mis. #proyek), /file (mis. /cv.pdf), atau mailto:email.";
+export const LINK_HINT = "Accepts https://..., #section (e.g. #projects), /file (e.g. /cv.pdf), or mailto:email.";
 export const isLink = (value) => !value || new RegExp(`^(?:${LINK_PATTERN})$`).test(value);
 
 const labelOf = (list, value) => list.find((x) => x.value === value)?.label ?? value;
